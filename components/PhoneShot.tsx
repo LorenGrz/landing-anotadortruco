@@ -9,13 +9,25 @@ type Props = {
   priority?: boolean;
   /** the hero's picture: the motion layer settles it once on load */
   enterMedia?: boolean;
+  /** the frame's corners and border; smaller for thumbnails */
+  frame?: string;
+  /** classes for the image, to crop it inside a shorter frame */
+  imgClassName?: string;
 };
 
 /** A real 390x844 screenshot of the game, in a plain phone frame. */
-export function PhoneShot({ file, alt, className = '', priority = false, enterMedia = false }: Props) {
+export function PhoneShot({
+  file,
+  alt,
+  className = '',
+  priority = false,
+  enterMedia = false,
+  frame = 'rounded-[2.25rem] border-[6px]',
+  imgClassName = 'h-auto',
+}: Props) {
   return (
     <div
-      className={`overflow-hidden rounded-[2.25rem] border-[6px] border-mesa bg-fondo shadow-[0_24px_60px_-28px_rgba(0,0,0,0.75)] ${className}`}
+      className={`overflow-hidden border-mesa bg-fondo shadow-[0_24px_60px_-28px_rgba(0,0,0,0.75)] ${frame} ${className}`}
       data-enter-media={enterMedia ? '' : undefined}
     >
       <Image
@@ -24,7 +36,7 @@ export function PhoneShot({ file, alt, className = '', priority = false, enterMe
         width={600}
         height={1298}
         priority={priority}
-        className="block h-auto w-full"
+        className={`block w-full ${imgClassName}`}
       />
     </div>
   );
