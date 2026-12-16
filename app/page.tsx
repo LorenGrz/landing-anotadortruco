@@ -1,6 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import { HomeIcon, MalasBuenas, RuleTabs, ScoreStyles } from '@/components/Fragments';
 import { PhoneShot } from '@/components/PhoneShot';
 import { BASE, GAME_URL, PORTFOLIO_URL, REPO_URL } from '@/lib/base';
 
@@ -19,26 +18,22 @@ const STEPS = [
   },
 ];
 
-const FEATURES: { title: string; body: string; visual: ReactNode }[] = [
+const FEATURES: { title: string; body: string }[] = [
   {
     title: 'Anota con fósforos, palitos o número',
     body: 'Los fósforos se arman como en la mesa: cuatro lados y la diagonal.',
-    visual: <ScoreStyles />,
   },
   {
     title: 'Separa las malas de las buenas',
     body: 'A 30, una línea marca dónde terminan las malas y empiezan las buenas.',
-    visual: <MalasBuenas />,
   },
   {
     title: 'Trae el reglamento en siete pestañas',
     body: 'Básico, cartas, envido, truco, flor, puntos y señas, con sus tablas.',
-    visual: <RuleTabs />,
   },
   {
     title: 'Funciona sin internet',
     body: 'Se abre desde el link, se instala en el celular y anda sin conexión.',
-    visual: <HomeIcon />,
   },
 ];
 
@@ -147,13 +142,10 @@ export default function Home() {
                 {FEATURES.map((f) => (
                   <li
                     key={f.title}
-                    className="flex flex-col gap-4 rounded-3xl border border-papel-veta bg-papel-mesa p-5 sm:gap-5 sm:p-6"
+                    className="rounded-3xl border border-papel-veta bg-papel-mesa p-5 sm:p-6"
                   >
-                    <div className="flex h-12 items-center">{f.visual}</div>
-                    <div>
-                      <h3 className="text-lg font-semibold leading-snug">{f.title}</h3>
-                      <p className="mt-1.5 text-papel-texto/85">{f.body}</p>
-                    </div>
+                    <h3 className="text-lg font-semibold leading-snug">{f.title}</h3>
+                    <p className="mt-1.5 text-papel-texto/85">{f.body}</p>
                   </li>
                 ))}
               </ul>
@@ -171,9 +163,6 @@ export default function Home() {
         <section id="capturas" className="section" style={screens(1)}>
           <div className="wrap">
             <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-tight">Capturas del anotador</h2>
-            <p className="mt-4 max-w-xl text-lg text-texto/80">
-              Pantallas reales, sacadas de un celular en medio de un partido.
-            </p>
             <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:justify-between">
               <PhoneShot
                 file="rules.webp"
