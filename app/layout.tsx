@@ -8,7 +8,7 @@ import './globals.css';
 const young = Young_Serif({ variable: '--font-young', subsets: ['latin'], weight: '400' });
 const instrument = Instrument_Sans({ variable: '--font-instrument', subsets: ['latin'] });
 
-const title = 'Anotador de truco con fósforos, a 15 o a 30';
+const title = 'Anotador de truco, a 15 o a 30';
 const description =
   'Anotador de truco para el celular: fósforos en cuadrados de a cinco, partidos a 15 o a 30 con malas y buenas, y el reglamento completo. Anda sin internet.';
 const shareImage = `${SITE_URL}og.jpg`;
