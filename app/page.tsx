@@ -76,7 +76,7 @@ export default function Home() {
           <div className="wrap flex min-h-0 flex-1 flex-col gap-8 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16">
             <div className="hero-text flex flex-col items-start gap-6">
               <h1 id="hero-h" className="font-display text-[clamp(2.4rem,5.2vw,4.5rem)] leading-[1.04]">
-                Anotador de truco con fósforos, <span className="text-acento">a 15 o a 30</span>
+                Anotador de truco <br /> <span className="text-acento">a 15 o a 30</span>
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-texto/80">
                 Tocás la columna del equipo que ganó la mano y se suma un fósforo. Arma los cuadrados
